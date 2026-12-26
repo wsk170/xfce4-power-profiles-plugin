@@ -52,7 +52,7 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'AurelienDuval6/xfce4-power-profiles-plugin'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'wsk170/xfce4-power-profiles-plugin'
     runs-on: ubuntu-latest
     permissions:
       contents: write
