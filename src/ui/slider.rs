@@ -232,7 +232,10 @@ impl PowerProfilesWidget {
     /// Creates the panel button and popup window with a horizontal scale.
     pub fn new(plugin: *mut c_void) -> Self {
         let image = gtk::Image::new();
-        image.set_from_icon_name(Some("power-profile-balanced-symbolic"), gtk::IconSize::LargeToolbar);
+        image.set_from_icon_name(
+            Some("power-profile-balanced-symbolic"),
+            gtk::IconSize::LargeToolbar,
+        );
         image.set_pixel_size(36);
 
         let button = gtk::Button::new();
@@ -466,10 +469,9 @@ impl PowerProfilesWidget {
             inner.scale.set_value(pos as f64);
         }
 
-        inner.image.set_from_icon_name(
-            Some(profile_icon(name)),
-            gtk::IconSize::LargeToolbar,
-        );
+        inner
+            .image
+            .set_from_icon_name(Some(profile_icon(name)), gtk::IconSize::LargeToolbar);
         inner.image.set_pixel_size(36);
         inner.button.set_tooltip_text(Some(name));
         self.updating.set(false);
