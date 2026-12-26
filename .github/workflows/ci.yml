@@ -152,10 +152,12 @@ jobs:
           VERSION="${{ steps.version.outputs.version }}"
           ARCH=$(dpkg --print-architecture)
           PKGDIR="pkg"
+          # Get Debian multiarch directory
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
           mkdir -p "$PKGDIR/DEBIAN"
-          mkdir -p "$PKGDIR/usr/lib/xfce4/panel/plugins"
+          mkdir -p "$PKGDIR/usr/lib/$MULTIARCH/xfce4/panel/plugins"
           mkdir -p "$PKGDIR/usr/share/xfce4/panel/plugins"
-          cp libpowerprofiles.so "$PKGDIR/usr/lib/xfce4/panel/plugins/"
+          cp libpowerprofiles.so "$PKGDIR/usr/lib/$MULTIARCH/xfce4/panel/plugins/"
           cp power-profiles.desktop "$PKGDIR/usr/share/xfce4/panel/plugins/"
           CONTROL="$PKGDIR/DEBIAN/control"
           printf '%s\n' \
