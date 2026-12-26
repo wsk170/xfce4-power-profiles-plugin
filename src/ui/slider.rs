@@ -25,19 +25,19 @@ use gtk::prelude::*;
 /// Approximate padding, in pixels, between a [`gtk::Scale`]'s allocation edge
 /// and its trough. Used by [`PowerProfilesWidget::reposition_marks`] to place
 /// the mark icons over the tick positions the scale draws.
-const TROUGH_PAD: f64 = 12.0;
+const TROUGH_PAD: f64 = 18.0;
 
 /// Half the width of a [`gtk::IconSize::SmallToolbar`] icon, subtracted from a
 /// mark's position so the tick lands on the icon's centre rather than its left
 /// edge.
-const MARK_ICON_HALF_WIDTH: f64 = 12.0;
+const MARK_ICON_HALF_WIDTH: f64 = 16.0;
 
 /// Minimum width, in pixels, requested for the popup's scale. The real
 /// allocated width ends up a little more than this, since the popup's own
 /// margins pad it further, which is why
 /// [`PowerProfilesWidget::reposition_marks`] positions the mark icons from
 /// the live allocation rather than from this constant.
-const SCALE_WIDTH: i32 = 180;
+const SCALE_WIDTH: i32 = 280;
 
 /// Maps a profile name to its standard Adwaita symbolic icon name.
 fn profile_icon(name: &str) -> &str {
@@ -248,16 +248,16 @@ impl PowerProfilesWidget {
         let scale = gtk::Scale::new(gtk::Orientation::Horizontal, Some(&adjustment));
         scale.set_draw_value(false);
         scale.set_hexpand(true);
-        scale.set_size_request(SCALE_WIDTH, -1);
+        scale.set_size_request(SCALE_WIDTH, 48);
 
         let mark_fixed = gtk::Fixed::new();
         mark_fixed.set_halign(gtk::Align::Fill);
 
         let popup_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        popup_box.set_margin_start(8);
-        popup_box.set_margin_end(8);
-        popup_box.set_margin_top(6);
-        popup_box.set_margin_bottom(6);
+        popup_box.set_margin_start(12);
+        popup_box.set_margin_end(12);
+        popup_box.set_margin_top(10);
+        popup_box.set_margin_bottom(10);
         popup_box.pack_start(&scale, true, true, 0);
         // Packed without expanding, and deliberately kept from widening the
         // popup. mark_fixed's natural width is whatever the icon positions
@@ -442,6 +442,7 @@ impl PowerProfilesWidget {
                     Some(profile_icon(name)),
                     gtk::IconSize::LargeToolbar,
                 );
+                icon.set_pixel_size(32);
                 self.mark_fixed.put(&icon, 0, 0);
                 inner.mark_icons.push(icon);
             }
