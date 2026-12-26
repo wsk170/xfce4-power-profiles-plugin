@@ -30,7 +30,7 @@ const TROUGH_PAD: f64 = 12.0;
 /// Half the width of a [`gtk::IconSize::SmallToolbar`] icon, subtracted from a
 /// mark's position so the tick lands on the icon's centre rather than its left
 /// edge.
-const MARK_ICON_HALF_WIDTH: f64 = 8.0;
+const MARK_ICON_HALF_WIDTH: f64 = 12.0;
 
 /// Minimum width, in pixels, requested for the popup's scale. The real
 /// allocated width ends up a little more than this, since the popup's own
@@ -231,10 +231,10 @@ pub struct PowerProfilesWidget {
 impl PowerProfilesWidget {
     /// Creates the panel button and popup window with a horizontal scale.
     pub fn new(plugin: *mut c_void) -> Self {
-        let image = gtk::Image::from_icon_name(
-            Some("power-profile-balanced-symbolic"),
-            gtk::IconSize::SmallToolbar,
-        );
+        let image = gtk::Image::new();
+        image.set_from_icon_name(Some("power-profile-balanced-symbolic"), gtk::IconSize::LargeToolbar);
+        image.set_pixel_size(36);
+
         let button = gtk::Button::new();
         button.set_image(Some(&image));
         button.set_relief(gtk::ReliefStyle::None);
@@ -437,7 +437,7 @@ impl PowerProfilesWidget {
             for name in profiles {
                 let icon = gtk::Image::from_icon_name(
                     Some(profile_icon(name)),
-                    gtk::IconSize::SmallToolbar,
+                    gtk::IconSize::LargeToolbar,
                 );
                 self.mark_fixed.put(&icon, 0, 0);
                 inner.mark_icons.push(icon);
@@ -466,9 +466,11 @@ impl PowerProfilesWidget {
             inner.scale.set_value(pos as f64);
         }
 
-        inner
-            .image
-            .set_from_icon_name(Some(profile_icon(name)), gtk::IconSize::SmallToolbar);
+        inner.image.set_from_icon_name(
+            Some(profile_icon(name)),
+            gtk::IconSize::LargeToolbar,
+        );
+        inner.image.set_pixel_size(36);
         inner.button.set_tooltip_text(Some(name));
         self.updating.set(false);
     }
